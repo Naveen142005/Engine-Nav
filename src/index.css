@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #302e2b;
+  --bg-sidebar: #262421;
+  --bg-panel: #262421;
+  --bg-panel-alt: #21201d;
+  --bg-surface: #312e2b;
+  --bg-surface-hover: #3c3a37;
+  --border-subtle: #3d3a37;
+  --border-strong: #4e4b47;
+
+  --text-primary: #ffffff;
+  --text-secondary: #c3c2c0;
+  --text-muted: #8b8987;
+
+  --accent-green: #81b64c;
+  --accent-green-hover: #95c85b;
+  --accent-green-shadow: #45753c;
+
+  --board-light: #eeeed2;
+  --board-dark: #769656;
+  --board-last-light: #f5f682;
+  --board-last-dark: #b9ca43;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  background-color: var(--bg-canvas);
+  color: #e8e6e3;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp Chess.com style button with subtle bottom lip */
+.btn-chess-primary {
+  background-color: #81b64c;
+  color: #ffffff;
+  border-bottom: 3px solid #45753c;
+  transition: background-color 120ms ease, transform 60ms ease;
+}
+.btn-chess-primary:hover:not(:disabled) {
+  background-color: #95c85b;
+}
+.btn-chess-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  border-bottom-width: 2px;
+}
+.btn-chess-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-chess-secondary {
+  background-color: #3c3a37;
+  color: #e8e6e3;
+  border-bottom: 2px solid #262421;
+  transition: background-color 120ms ease;
+}
+.btn-chess-secondary:hover:not(:disabled) {
+  background-color: #4a4844;
+}
+.btn-chess-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Subtle clean scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #4a4743;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #615d58;
+}
+
+@media (width < 64rem) {
+  button, select {
+    min-height: 40px;
+  }
+  aside nav button, button[aria-label="Toggle sound"] {
+    min-width: 40px;
+  }
+  input[type="text"] {
+    font-size: 16px;
+  }
+}

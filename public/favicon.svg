@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#81b64c"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="#262421"/>
+  <!-- Subtle chessboard corner accents -->
+  <rect x="8" y="8" width="10" height="10" rx="2" fill="#81b64c" fill-opacity="0.18"/>
+  <rect x="46" y="46" width="10" height="10" rx="2" fill="#81b64c" fill-opacity="0.18"/>
+  <!-- Clean geometric Rook / Crown battlements -->
+  <path d="M18 15h6v5h5v-5h6v5h5v-5h6v10l-4 4H22l-4-4V15z" fill="#81b64c"/>
+  <!-- Sharp navigation "N" / chevron core -->
+  <path d="M22 33h20l2 14H20l2-14z" fill="#f4f3ef"/>
+  <path d="M26 44l6-8 6 8h-3.4l-2.6-3.7L29.4 44H26z" fill="#262421"/>
+  <!-- Solid base bar -->
+  <rect x="17" y="49" width="30" height="5" rx="2.5" fill="#81b64c"/>
+</svg>
