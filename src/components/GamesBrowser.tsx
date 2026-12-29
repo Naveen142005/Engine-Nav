@@ -12,6 +12,7 @@ import {
   ChevronDown,
   BarChart2,
   AlertCircle,
+  RefreshCw,
 } from 'lucide-react';
 import type { ChessComGame, ChessComPlayerSummary } from '../types/chess';
 import {
@@ -35,6 +36,7 @@ interface GamesBrowserProps {
   loadingMore: boolean;
   error: string | null;
   onSearch: (username: string) => void;
+  onRefresh: () => void;
   onLoadMore: () => void;
   onSelectGame: (game: ChessComGame) => void;
 }
@@ -58,6 +60,7 @@ export const GamesBrowser: React.FC<GamesBrowserProps> = ({
   loadingMore,
   error,
   onSearch,
+  onRefresh,
   onLoadMore,
   onSelectGame,
 }) => {
@@ -237,7 +240,7 @@ export const GamesBrowser: React.FC<GamesBrowserProps> = ({
       )}
 
       {/* Filter Bar */}
-      {games.length > 0 && (
+      {(games.length > 0 || player) && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1">
             {(['all', 'rapid', 'blitz', 'bullet', 'daily'] as const).map((t) => (
@@ -254,6 +257,18 @@ export const GamesBrowser: React.FC<GamesBrowserProps> = ({
                 {t}
               </button>
             ))}
+
+            <button
+              type="button"
+              onClick={onRefresh}
+              disabled={loading}
+              title="Refresh games"
+              aria-label="Refresh games"
+              className="ml-1 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[4px] bg-[#262421] border border-[#3d3a37] text-[12px] font-semibold text-[#c3c2c0] hover:text-white hover:bg-[#3d3a37] disabled:opacity-50 transition-colors cursor-pointer"
+            >
+              <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+              <span>Refresh</span>
+            </button>
           </div>
 
           <div className="flex items-center gap-1">

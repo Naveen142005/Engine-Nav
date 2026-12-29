@@ -638,6 +638,10 @@ export function App() {
             loadingMore={loadingMore}
             error={gamesError}
             onSearch={handleSearchUser}
+            onRefresh={() => {
+              const target = (player?.username || username).trim();
+              if (target) void handleSearchUser(target);
+            }}
             onLoadMore={handleLoadMore}
             onSelectGame={(g) => g.pgn && openGameForReview(g.pgn, g)}
           />

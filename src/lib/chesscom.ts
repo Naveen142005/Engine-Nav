@@ -72,7 +72,9 @@ export async function fetchPlayerProfile(
 
 export async function fetchArchiveUrls(username: string): Promise<string[]> {
   const clean = username.trim().toLowerCase();
-  const res = await fetch(`${BASE}/${encodeURIComponent(clean)}/games/archives`);
+  const res = await fetch(`${BASE}/${encodeURIComponent(clean)}/games/archives`, {
+    cache: 'no-store',
+  });
   if (res.status === 404) {
     throw new Error(`No game archives found for "${username.trim()}".`);
   }
@@ -86,7 +88,7 @@ export async function fetchArchiveUrls(username: string): Promise<string[]> {
 }
 
 export async function fetchArchiveGames(archiveUrl: string): Promise<ChessComGame[]> {
-  const res = await fetch(archiveUrl);
+  const res = await fetch(archiveUrl, { cache: 'no-store' });
   if (!res.ok) {
     throw new Error(`Could not load archive games (${res.status}).`);
   }
